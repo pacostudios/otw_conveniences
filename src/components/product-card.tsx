@@ -1,7 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AddToCartButton } from "@/components/add-to-cart-button";
-import { discountPercent, formatPrice, getCategory, getMinQuantity, type Product } from "@/data/catalog";
+import {
+  CARTON_DEAL,
+  SALE_DEAL_PRICE,
+  SEASONAL_SALE,
+  discountPercent,
+  formatPrice,
+  getCategory,
+  getMinQuantity,
+  inSeasonalSale,
+  unitLabel,
+  type Product,
+} from "@/data/catalog";
 
 const CHIP = "border border-stone-200 bg-white px-2 py-1 font-mono text-[9px] font-bold tracking-wider uppercase";
 
@@ -9,6 +20,9 @@ export function ProductCard({ product }: { product: Product }) {
   const category = getCategory(product.category);
   const { price, compareAtPrice } = product;
   const discount = discountPercent(product);
+  const onSale = inSeasonalSale(product);
+  const badge = onSale ? SEASONAL_SALE.badge : (product.tag ?? (discount > 0 ? `-${discount}%` : undefined));
+  const minQuantity = getMinQuantity(product);
   const href = `/products/${product.id}`;
 
   return (
@@ -34,9 +48,7 @@ export function ProductCard({ product }: { product: Product }) {
         )}
         <span className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
           <span className={CHIP}>{category?.name}</span>
-          {(product.tag || discount > 0) && (
-            <span className={CHIP}>{product.tag ?? `-${discount}%`}</span>
-          )}
+          {badge && <span className={onSale ? `${CHIP} bg-brand border-transparent text-white` : CHIP}>{badge}</span>}
         </span>
       </Link>
 
@@ -56,10 +68,21 @@ export function ProductCard({ product }: { product: Product }) {
             <s className="ml-2 font-normal text-stone-400">{formatPrice(compareAtPrice)}</s>
           )}
         </p>
+        {onSale && (
+          <p className="mt-1.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] text-stone-500">
+            <span>
+              {formatPrice(SEASONAL_SALE.cartonPrice)} carton • Min. {minQuantity}{" "}
+              {unitLabel(product, minQuantity)}
+            </span>
+            <span className="text-brand font-bold uppercase">
+              {CARTON_DEAL.cartons} for {formatPrice(SALE_DEAL_PRICE)}
+            </span>
+          </p>
+        )}
         <AddToCartButton
           productId={product.id}
           productName={product.name}
-          minQuantity={getMinQuantity(product)}
+          minQuantity={minQuantity}
         />
       </div>
     </article>

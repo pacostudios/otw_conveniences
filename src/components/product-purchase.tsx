@@ -4,10 +4,13 @@ import { useState } from "react";
 import { BAG_ICON, Icon } from "@/components/icons";
 import {
   CARTON_DEAL,
+  SALE_DEAL_PRICE,
+  SEASONAL_SALE,
   cartonCount,
   dealDiscount,
   formatPrice,
   getMinQuantity,
+  inSeasonalSale,
   unitLabel,
   type Product,
 } from "@/data/catalog";
@@ -35,6 +38,52 @@ function BundleOptions({
     `flex items-center justify-between gap-3 rounded-sm bg-white p-3.5 text-left transition-colors ${FOCUS} ${
       isSelected ? "border-2 border-stone-950" : "border border-stone-200 hover:border-stone-400"
     }`;
+
+  if (inSeasonalSale(product)) {
+    const dealPrice = dealFullPrice - CARTON_DEAL.discount;
+    const saleOption = (isSelected: boolean) =>
+      `rounded-xl bg-white p-4 text-left font-sans transition-colors ${FOCUS} ${
+        isSelected ? "ring-2 ring-stone-950" : "ring-1 ring-stone-200 hover:ring-stone-400"
+      }`;
+
+    return (
+      <div className="mt-6">
+        <p className="text-sm font-semibold text-stone-950">How many cartons?</p>
+        <div className="mt-2.5 grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            aria-pressed={quantity === cartonSize}
+            onClick={() => onSelect(cartonSize)}
+            className={saleOption(quantity === cartonSize)}
+          >
+            <span className="block text-[13px] text-stone-600">1 carton</span>
+            <span className="mt-1 block text-[28px] leading-tight font-semibold tracking-tight">
+              {formatPrice(single)}
+            </span>
+            {product.compareAtPrice && (
+              <span className="mt-1 block text-[13px] text-stone-600">
+                Was {formatPrice(cartonSize * product.compareAtPrice)}
+              </span>
+            )}
+          </button>
+          <button
+            type="button"
+            aria-pressed={quantity === dealQuantity}
+            onClick={() => onSelect(dealQuantity)}
+            className={saleOption(quantity === dealQuantity)}
+          >
+            <span className="block text-[13px] text-stone-600">{CARTON_DEAL.cartons} cartons</span>
+            <span className="mt-1 block text-[28px] leading-tight font-semibold tracking-tight">
+              {formatPrice(dealPrice)}
+            </span>
+            <span className="mt-1 block text-[13px] text-stone-600">
+              {formatPrice(dealPrice / CARTON_DEAL.cartons)} each
+            </span>
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="mt-6">
@@ -144,7 +193,13 @@ export function ProductPurchase({ product }: { product: Product }) {
         </button>
       </div>
 
-      {product.cartonSize && (
+      {inSeasonalSale(product) ? (
+        <p className="mt-3 rounded-xl bg-promo p-4 font-sans text-[13px] leading-relaxed text-stone-700">
+          Any {CARTON_DEAL.cartons} cartons for {formatPrice(SALE_DEAL_PRICE)}. You can mix brands.
+          <br />
+          Christmas pricing ends {SEASONAL_SALE.endsLabel}.
+        </p>
+      ) : product.cartonSize && (
         <p className="mt-3 flex flex-wrap justify-between gap-2 rounded-sm border border-stone-200 p-3 font-mono text-[10px]">
           <span>
             Order {CARTON_DEAL.cartons}+ cartons for ${CARTON_DEAL.discount} off

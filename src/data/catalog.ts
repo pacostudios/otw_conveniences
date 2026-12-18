@@ -95,7 +95,6 @@ export const PRODUCTS: Product[] = [
     alsoListedIn: ["cigar"],
     price: 10,
     compareAtPrice: 12,
-    tag: "Christmas price",
     unit: "pack",
     minQuantity: 10,
     cartonSize: 10,
@@ -111,7 +110,6 @@ export const PRODUCTS: Product[] = [
     alsoListedIn: ["cigar"],
     price: 10,
     compareAtPrice: 12,
-    tag: "Christmas price",
     unit: "pack",
     minQuantity: 10,
     cartonSize: 10,
@@ -127,7 +125,6 @@ export const PRODUCTS: Product[] = [
     alsoListedIn: ["cigar"],
     price: 10,
     compareAtPrice: 12,
-    tag: "Christmas price",
     unit: "pack",
     minQuantity: 10,
     cartonSize: 10,
@@ -143,7 +140,6 @@ export const PRODUCTS: Product[] = [
     alsoListedIn: ["cigar"],
     price: 10,
     compareAtPrice: 12,
-    tag: "Christmas price",
     unit: "pack",
     minQuantity: 10,
     cartonSize: 10,
@@ -159,7 +155,6 @@ export const PRODUCTS: Product[] = [
     alsoListedIn: ["cigar"],
     price: 10,
     compareAtPrice: 12,
-    tag: "Christmas price",
     unit: "pack",
     minQuantity: 10,
     cartonSize: 10,
@@ -175,7 +170,6 @@ export const PRODUCTS: Product[] = [
     alsoListedIn: ["cigar"],
     price: 10,
     compareAtPrice: 12,
-    tag: "Christmas price",
     unit: "pack",
     minQuantity: 10,
     cartonSize: 10,
@@ -191,7 +185,6 @@ export const PRODUCTS: Product[] = [
     alsoListedIn: ["cigar"],
     price: 10,
     compareAtPrice: 12,
-    tag: "Christmas price",
     unit: "pack",
     minQuantity: 10,
     cartonSize: 10,
@@ -207,7 +200,6 @@ export const PRODUCTS: Product[] = [
     alsoListedIn: ["cigar"],
     price: 10,
     compareAtPrice: 12,
-    tag: "Christmas price",
     unit: "pack",
     minQuantity: 10,
     cartonSize: 10,
@@ -223,7 +215,6 @@ export const PRODUCTS: Product[] = [
     alsoListedIn: ["cigar"],
     price: 10,
     compareAtPrice: 12,
-    tag: "Christmas price",
     unit: "pack",
     minQuantity: 10,
     cartonSize: 10,
@@ -239,7 +230,6 @@ export const PRODUCTS: Product[] = [
     alsoListedIn: ["cigar"],
     price: 10,
     compareAtPrice: 12,
-    tag: "Christmas price",
     unit: "pack",
     minQuantity: 10,
     cartonSize: 10,
@@ -255,7 +245,6 @@ export const PRODUCTS: Product[] = [
     alsoListedIn: ["cigar"],
     price: 10,
     compareAtPrice: 12,
-    tag: "Christmas price",
     unit: "pack",
     minQuantity: 10,
     cartonSize: 10,
@@ -271,7 +260,6 @@ export const PRODUCTS: Product[] = [
     alsoListedIn: ["cigar"],
     price: 10,
     compareAtPrice: 12,
-    tag: "Christmas price",
     unit: "pack",
     minQuantity: 10,
     cartonSize: 10,
@@ -287,7 +275,6 @@ export const PRODUCTS: Product[] = [
     alsoListedIn: ["cigar"],
     price: 10,
     compareAtPrice: 12,
-    tag: "Christmas price",
     unit: "pack",
     minQuantity: 10,
     cartonSize: 10,
@@ -303,7 +290,6 @@ export const PRODUCTS: Product[] = [
     alsoListedIn: ["cigar"],
     price: 10,
     compareAtPrice: 12,
-    tag: "Christmas price",
     unit: "pack",
     minQuantity: 10,
     cartonSize: 10,
@@ -319,7 +305,6 @@ export const PRODUCTS: Product[] = [
     alsoListedIn: ["cigar"],
     price: 10,
     compareAtPrice: 12,
-    tag: "Christmas price",
     unit: "pack",
     minQuantity: 10,
     cartonSize: 10,
@@ -472,9 +457,21 @@ export function getProducts(categorySlug?: string) {
 /** The seasonal sale shown in the hero and above the product grid. Remove its badges when it ends. */
 export const SEASONAL_SALE = {
   name: "Christmas pricing",
+  /** Short label on the sale's product cards and product pages. */
+  badge: "Christmas price",
+  /** Products in this category get the sale's badges and carton pricing. */
+  category: "imported-cigarettes",
   /** Last day of the sale, in the store's time zone. */
   endsOn: "2026-12-25",
   endsLabel: "25 December",
   cartonPrice: 100,
   usualCartonPrice: 120,
 };
+
+/** What the sale's carton deal costs in total, for example 2 cartons for $190. */
+export const SALE_DEAL_PRICE =
+  SEASONAL_SALE.cartonPrice * CARTON_DEAL.cartons - CARTON_DEAL.discount;
+
+export function inSeasonalSale(product: Product) {
+  return product.category === SEASONAL_SALE.category;
+}

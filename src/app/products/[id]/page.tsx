@@ -5,11 +5,13 @@ import { ProductGallery } from "@/components/product-gallery";
 import { ProductPurchase } from "@/components/product-purchase";
 import {
   PRODUCTS,
+  SEASONAL_SALE,
   discountPercent,
   formatPrice,
   getCategory,
   getMinQuantity,
   getProduct,
+  inSeasonalSale,
   unitLabel,
 } from "@/data/catalog";
 
@@ -62,6 +64,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[id]"
   const category = getCategory(product.category);
   const minQuantity = getMinQuantity(product);
   const discount = discountPercent(product);
+  const onSale = inSeasonalSale(product);
   const images = [product.image, ...(product.gallery ?? [])].filter((image) => image !== undefined);
   const details = [
     ["Product ID", `#${product.id.toUpperCase()}`],
@@ -98,17 +101,27 @@ export default async function ProductPage({ params }: PageProps<"/products/[id]"
           <ProductGallery images={images} name={product.name}>
             <div className="absolute inset-x-3 top-4 flex items-start justify-between gap-2">
               <span className={`${CHIP} border-stone-200 bg-white`}>{category?.name}</span>
-              {discount > 0 && (
-                <span className={`${CHIP} bg-brand border-transparent text-white`}>-{discount}%</span>
+              {onSale ? (
+                <span className={`${CHIP} bg-brand border-transparent text-white`}>{SEASONAL_SALE.badge}</span>
+              ) : (
+                discount > 0 && (
+                  <span className={`${CHIP} bg-brand border-transparent text-white`}>-{discount}%</span>
+                )
               )}
             </div>
           </ProductGallery>
 
           <div className="min-w-0">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-mono text-[9px] tracking-widest text-stone-500 uppercase">
-                Original Import
-              </p>
+              {onSale ? (
+                <p className="text-brand font-mono text-[9px] font-bold tracking-widest uppercase">
+                  Christmas prices until {SEASONAL_SALE.endsLabel.replace("December", "Dec")}
+                </p>
+              ) : (
+                <p className="font-mono text-[9px] tracking-widest text-stone-500 uppercase">
+                  Original Import
+                </p>
+              )}
               <p className="flex gap-2">
                 {minQuantity > 1 && (
                   <span className={`${CHIP} bg-promo border-stone-200`}>Minimum {minQuantity} to buy</span>
@@ -129,10 +142,16 @@ export default async function ProductPage({ params }: PageProps<"/products/[id]"
                   {product.compareAtPrice && (
                     <s className="text-sm text-stone-400">{formatPrice(product.compareAtPrice)}</s>
                   )}
-                  {discount > 0 && (
+                  {onSale ? (
                     <span className="border-brand/30 text-brand border bg-red-50 px-2 py-0.5 text-[11px] font-bold uppercase">
-                      {discount}% off
+                      {formatPrice(SEASONAL_SALE.cartonPrice)} a carton
                     </span>
+                  ) : (
+                    discount > 0 && (
+                      <span className="border-brand/30 text-brand border bg-red-50 px-2 py-0.5 text-[11px] font-bold uppercase">
+                        {discount}% off
+                      </span>
+                    )
                   )}
                 </p>
                 {minQuantity > 1 && (

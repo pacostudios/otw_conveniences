@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { CARTON_DEAL, SEASONAL_SALE, formatPrice } from "@/data/catalog";
+import { SALE_DEAL_PRICE, SEASONAL_SALE, formatPrice } from "@/data/catalog";
 
 export function SaleBanner() {
   const { name, endsLabel, cartonPrice, usualCartonPrice } = SEASONAL_SALE;
-  const dealPrice = cartonPrice * CARTON_DEAL.cartons - CARTON_DEAL.discount;
+  const dealPrice = SALE_DEAL_PRICE;
 
   return (
     <div className="rounded-xl bg-promo px-6 py-16 text-center font-sans">

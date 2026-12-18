@@ -1,9 +1,9 @@
 import { DaysLeft } from "@/components/days-left";
-import { CARTON_DEAL, SEASONAL_SALE, formatPrice } from "@/data/catalog";
+import { CARTON_DEAL, SALE_DEAL_PRICE, SEASONAL_SALE, formatPrice } from "@/data/catalog";
 
 export function SalePriceCard({ className = "" }: { className?: string }) {
   const { name, endsOn, cartonPrice, usualCartonPrice } = SEASONAL_SALE;
-  const dealPrice = cartonPrice * CARTON_DEAL.cartons - CARTON_DEAL.discount;
+  const dealPrice = SALE_DEAL_PRICE;
 
   return (
     <div className={`w-full max-w-[320px] rounded-2xl bg-white p-6 text-left font-sans text-stone-950 shadow-[0_20px_40px_rgb(60_10_0/0.3)] ${className}`}>

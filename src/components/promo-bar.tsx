@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { CARTON_DEAL, SEASONAL_SALE, formatPrice } from "@/data/catalog";
+import { CARTON_DEAL, SALE_DEAL_PRICE, SEASONAL_SALE, formatPrice } from "@/data/catalog";
 
 export function PromoBar() {
   const { cartonPrice } = SEASONAL_SALE;
-  const dealPrice = cartonPrice * CARTON_DEAL.cartons - CARTON_DEAL.discount;
+  const dealPrice = SALE_DEAL_PRICE;
 
   return (
     <aside aria-label="Current promotion" className="bg-promo font-sans text-stone-900">
