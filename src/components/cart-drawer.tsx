@@ -78,7 +78,7 @@ function SummaryRow({ label, value, tone = "" }: { label: string; value: string;
 }
 
 export function CartDrawer() {
-  const { lines, orderMessage, itemCount, cartons, dealsEarned, subtotal, discount, total, isOpen } =
+  const { lines, orderMessage, itemCount, cartons, subtotal, discount, total, isOpen } =
     useCart();
   const [showPreview, setShowPreview] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -144,7 +144,7 @@ export function CartDrawer() {
 
       <div className="border-b border-stone-200 bg-white px-6 py-3">
         <p className="flex items-center justify-between gap-3 font-mono text-[10px] font-bold tracking-wide uppercase">
-          Buy {CARTON_DEAL.cartons} cartons: ${CARTON_DEAL.discount} off + free lighter
+          Buy {CARTON_DEAL.cartons} cartons: ${CARTON_DEAL.discount} off
           <span className={`${CHIP} font-normal`}>
             {cartons}/{CARTON_DEAL.cartons}
           </span>
@@ -216,13 +216,6 @@ export function CartDrawer() {
             <SummaryRow label="Subtotal" value={formatPrice(subtotal)} />
             {discount > 0 && (
               <SummaryRow label="Carton deal" value={`-${formatPrice(discount)}`} tone="text-emerald-800" />
-            )}
-            {dealsEarned > 0 && (
-              <SummaryRow
-                label={dealsEarned > 1 ? `Free lighters × ${dealsEarned}` : "Free lighter"}
-                value="$0"
-                tone="text-emerald-800"
-              />
             )}
             <SummaryRow label="Delivery" value="$0" />
             <SummaryRow

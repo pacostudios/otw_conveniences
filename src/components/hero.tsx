@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CigarettePack } from "@/components/cigarette-pack";
+import { SalePriceCard } from "@/components/sale-price-card";
 import { STORE } from "@/data/store";
 
 const SHOP_LINKS = [
@@ -8,7 +9,7 @@ const SHOP_LINKS = [
   { href: "/pouches#products", label: "Shop Pouches" },
 ];
 
-const DEALS = ["All Cigarettes Flat $12 ($120 Carton)", "2 Cartons: $220 ($20 OFF + Free Lighter)"];
+const DEALS = ["1 Carton $100 (Was $120)", "2 Cartons $190 ($95 Each)", "Mix Any Brands Across Cartons"];
 
 const HEADLINE = "font-display text-7xl leading-none font-bold tracking-tight uppercase xl:text-8xl 2xl:text-[104px]";
 const SUBHEAD = "font-serif mt-2 text-5xl leading-[1.15] text-[#fbd9c4] italic xl:text-[64px] 2xl:text-[72px]";
@@ -103,19 +104,13 @@ export function Hero() {
           {/* Negative margin lifts the badge so VAULT lines up with PURE. */}
           <div className="motion-safe:animate-fade-in flex flex-col [--fade-delay:300ms] lg:-mt-9 lg:items-end lg:text-right">
             <p className="w-fit rounded-sm border border-white/20 bg-stone-950/70 px-2.5 py-1 font-mono text-[9px] font-bold tracking-widest uppercase">
-              All cigs $12/pack
+              <span className="text-amber-300">Christmas</span> • Until 25 Dec
             </p>
             <h2 className="mt-3">
               <span className={`block ${HEADLINE}`}>Vault</span>
               <span className={`block ${SUBHEAD}`}>Imported Grade</span>
             </h2>
-            <p className={BODY}>
-              All imported cigarettes flat $12/pack ($120 carton). Order 2 cartons and get $20 off
-              ($220 total).
-            </p>
-            <p className="mt-5 font-mono text-[10px] tracking-wider text-amber-300 uppercase">
-              1 carton $120 • 2 cartons $220 (-$20 off)
-            </p>
+            <SalePriceCard className="mt-6" />
           </div>
         </div>
       </div>
@@ -125,7 +120,10 @@ export function Hero() {
       <div className="mx-auto flex max-w-[1600px] flex-col gap-8 px-6 py-8 lg:flex-row lg:items-center lg:justify-between 2xl:px-0">
         <div className="font-mono text-[10px] tracking-wide">
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1 uppercase">
-            All cigs $12/pack • 2 cartons = $20 off
+            <span className="bg-stone-950 px-2 py-1 text-[9px] font-bold tracking-widest text-amber-300">
+              Christmas Prices • Until 25 Dec
+            </span>
+            Free courier Australia-wide • Cash on delivery
           </p>
           <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[11px]">
             {DEALS.map((deal) => (

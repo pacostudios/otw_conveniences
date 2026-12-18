@@ -1,6 +1,5 @@
 import { useSyncExternalStore } from "react";
 import {
-  CARTON_DEAL,
   PRODUCTS,
   cartonCount,
   dealDiscount,
@@ -95,14 +94,12 @@ function summarize(items: CartItems) {
 
   const subtotal = sum(lines.map((line) => line.lineTotal));
   const cartons = sum(lines.map((line) => cartonCount(line.product, line.quantity)));
-  const dealsEarned = Math.floor(cartons / CARTON_DEAL.cartons);
   const discount = dealDiscount(cartons);
 
   const orderMessage = [
     "New order:",
     ...lines.map((line) => `${line.quantity} x ${line.product.name}: ${formatPrice(line.lineTotal)}`),
     ...(discount > 0 ? [`Carton deal: -${formatPrice(discount)}`] : []),
-    ...(dealsEarned > 0 ? [`Free lighters: ${dealsEarned}`] : []),
     `Total: ${formatPrice(subtotal - discount)}`,
   ].join("\n");
 
@@ -111,7 +108,6 @@ function summarize(items: CartItems) {
     orderMessage,
     itemCount: sum(lines.map((line) => line.quantity)),
     cartons,
-    dealsEarned,
     subtotal,
     discount,
     total: subtotal - discount,

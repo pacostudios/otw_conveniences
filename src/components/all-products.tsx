@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { DealPanel } from "@/components/deal-panel";
 import { ProductCard } from "@/components/product-card";
+import { SaleBanner } from "@/components/sale-banner";
 import { CATEGORIES, getCategory, getProducts } from "@/data/catalog";
 
 const FILTERS = [
@@ -56,7 +56,7 @@ export function AllProducts({ categorySlug }: { categorySlug?: string }) {
         </div>
 
         <div className="mt-8">
-          <DealPanel />
+          <SaleBanner />
         </div>
 
         {products.length > 0 ? (

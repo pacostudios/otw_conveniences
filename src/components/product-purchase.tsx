@@ -72,7 +72,7 @@ function BundleOptions({
               {CARTON_DEAL.cartons} cartons ({dealQuantity} {unitLabel(product, dealQuantity)})
             </span>
             <span className="mt-1.5 block font-mono text-[10px] text-stone-600">
-              Save ${CARTON_DEAL.discount} + Free Lighter
+              Save ${CARTON_DEAL.discount}
             </span>
           </span>
           <span className="shrink-0 text-right font-mono">
@@ -147,10 +147,10 @@ export function ProductPurchase({ product }: { product: Product }) {
       {product.cartonSize && (
         <p className="mt-3 flex flex-wrap justify-between gap-2 rounded-sm border border-stone-200 p-3 font-mono text-[10px]">
           <span>
-            Order {CARTON_DEAL.cartons}+ cartons for ${CARTON_DEAL.discount} off + Free Lighter
+            Order {CARTON_DEAL.cartons}+ cartons for ${CARTON_DEAL.discount} off
           </span>
           <span className="text-brand font-bold uppercase">
-            -${CARTON_DEAL.discount} + Free gift
+            -${CARTON_DEAL.discount}
           </span>
         </p>
       )}
